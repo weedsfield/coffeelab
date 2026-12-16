@@ -1,0 +1,30 @@
+{
+  "name": "coffeelab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CoffeeLab — учебный интернет-магазин кофе и аксессуаров (учебная практика ПМ.05.01, Рубцов Д.А., ИРсп-123)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "images": "node scripts/generate-images.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "coffeelab",
+    "express",
+    "ejs",
+    "учебный-проект"
+  ],
+  "author": "Рубцов Д.А., ИРсп-123",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}
