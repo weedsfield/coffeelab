@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+
+<main id="main" class="auth-page">
+  <%- include('partials/flash') %>
+
+  <div class="container auth-layout">
+    <%- include('partials/auth-aside') %>
+
+    <section class="auth-card">
+      <span class="eyebrow">Личный кабинет</span>
+      <h1>Вход в аккаунт</h1>
+      <p class="auth-card__lead">Рады видеть вас снова! Введите логин и пароль, чтобы продолжить покупки.</p>
+
+      <form class="auth-form" action="/login" method="POST" data-login-form novalidate>
+        <input type="hidden" name="next" value="<%= next || '' %>">
+
+        <div class="form-alert form-alert--error" data-form-alert role="alert" <%= general ? '' : 'hidden' %>><%= general || '' %></div>
+
+        <div class="form-field">
+          <label for="login">Логин <span class="req">*</span></label>
+          <input class="<%= errors.login ? 'is-invalid' : '' %>" type="text" id="login" name="login" value="<%= values.login || '' %>" placeholder="Например, demo" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="login-error" <%= errors.login ? 'aria-invalid="true"' : '' %> required>
+          <p class="field-error" id="login-error" data-error-for="login" <%= errors.login ? '' : 'hidden' %>><%= errors.login || '' %></p>
+        </div>
+
+        <div class="form-field">
+          <label for="password">Пароль <span class="req">*</span></label>
+          <div class="password-field">
+            <input class="<%= errors.password ? 'is-invalid' : '' %>" type="password" id="password" name="password" placeholder="Введите пароль" autocomplete="current-password" aria-describedby="password-error" <%= errors.password ? 'aria-invalid="true"' : '' %> required>
+            <button class="password-toggle" type="button" data-toggle-password aria-label="Показать пароль">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="field-error" id="password-error" data-error-for="password" <%= errors.password ? '' : 'hidden' %>><%= errors.password || '' %></p>
+        </div>
+
+        <button class="btn btn--primary btn--lg btn--block auth-form__submit" type="submit" data-submit>Войти в аккаунт</button>
+      </form>
+
+      <p class="auth-card__foot">Нет аккаунта? <a href="/register<%= next ? '?next=' + encodeURIComponent(next) : '' %>">Зарегистрироваться</a></p>
+
+      <div class="demo-creds">
+        <div class="demo-creds__head">
+          <strong>Демо-доступ для проверки</strong>
+          <span>нажмите на карточку, чтобы подставить данные</span>
+        </div>
+        <div class="demo-creds__row">
+          <button class="demo-cred" type="button" data-fill-login="demo" data-fill-password="demo123">
+            <span class="demo-cred__role">Покупатель</span>
+            <code>demo / demo123</code>
+          </button>
+          <button class="demo-cred" type="button" data-fill-login="admin" data-fill-password="admin12345">
+            <span class="demo-cred__role">Администратор</span>
+            <code>admin / admin12345</code>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

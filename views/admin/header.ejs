@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3B2418">
+  <link rel="icon" type="image/svg+xml" href="/images/logo-mark.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="admin-body">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="admin-header">
+  <div class="container admin-header__inner">
+    <a class="admin-brand" href="/admin/orders" aria-label="CoffeeLab — панель администратора">
+      <img src="/images/logo-light.svg" alt="CoffeeLab" width="200" height="49">
+      <span class="admin-brand__badge">Админ-панель</span>
+    </a>
+
+    <nav class="admin-nav" aria-label="Разделы админ-панели">
+      <a class="admin-nav__link <%= activeAdmin === 'orders' ? 'is-active' : '' %>" href="/admin/orders" <%= activeAdmin === 'orders' ? 'aria-current="page"' : '' %>>
+        Заказы
+        <% if (adminNewCount > 0) { %><span class="admin-nav__count" title="Новые заказы"><%= adminNewCount %></span><% } %>
+      </a>
+      <a class="admin-nav__link <%= activeAdmin === 'products' ? 'is-active' : '' %>" href="/admin/products" <%= activeAdmin === 'products' ? 'aria-current="page"' : '' %>>Товары</a>
+      <a class="admin-nav__link <%= activeAdmin === 'categories' ? 'is-active' : '' %>" href="/admin/categories" <%= activeAdmin === 'categories' ? 'aria-current="page"' : '' %>>Категории</a>
+    </nav>
+
+    <div class="admin-header__user">
+      <span class="admin-user">
+        <span class="admin-user__avatar" aria-hidden="true"><%= currentUser.name.charAt(0).toUpperCase() %></span>
+        <span class="admin-user__name"><%= currentUser.full_name %></span>
+      </span>
+      <a class="btn btn--admin-light btn--small" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+      <form action="/logout" method="POST">
+        <button class="btn btn--admin-light btn--small" type="submit">Выйти</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="admin-main">
+  <%- include('../partials/flash') %>

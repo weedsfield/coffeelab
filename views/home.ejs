@@ -1,0 +1,202 @@
+<%- include('partials/header') %>
+
+<main id="main">
+  <%- include('partials/flash') %>
+
+  <!-- ============================== Hero ============================== -->
+  <section class="hero">
+    <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow"><span class="eyebrow__dot"></span>Спешелти-кофе · собственное обжаривание</span>
+        <h1 class="hero__title">Кофе, который <em>вдохновляет</em></h1>
+        <p class="hero__lead">Отборные зёрна из лучших кофейных регионов мира, свежая обжарка и аксессуары для идеальной чашки — с доставкой по Владимиру.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="/catalog">
+            Выбрать кофе
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--outline btn--lg" href="/contacts">Найти кофейню</a>
+        </div>
+        <ul class="hero__stats" aria-label="CoffeeLab в цифрах">
+          <li><strong><%= stats.products %></strong><span>товаров в наличии</span></li>
+          <li><strong><%= stats.categories %></strong><span>категории каталога</span></li>
+          <li><strong><%= stats.countries %></strong><span>стран происхождения</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__ring hero__ring--outer" aria-hidden="true"></div>
+        <div class="hero__ring hero__ring--inner" aria-hidden="true"></div>
+        <img class="hero__cup" src="/images/hero-cup.svg" alt="Чашка свежесваренного кофе CoffeeLab" width="520" height="470">
+        <div class="hero__note hero__note--top">
+          <span class="hero__note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.2 3.2 4 4.4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 .5 1.5 1 2 2 2 0-2-1-4 0-6Z"/></svg>
+          </span>
+          <div><strong>Свежая обжарка</strong><span>небольшими партиями</span></div>
+        </div>
+        <div class="hero__note hero__note--bottom">
+          <span class="hero__note-big">100%</span>
+          <div><strong>арабика</strong><span>отборные зёрна</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Слайдер ============================== -->
+  <section class="home-slider" aria-label="Предложения CoffeeLab">
+    <div class="container">
+      <div class="slider" data-slider>
+        <div class="slider__track" data-slider-track>
+          <% slides.forEach(function (slide, i) { %>
+            <article class="slide slide--<%= slide.theme %> <%= i === 0 ? 'is-active' : '' %>" data-slide data-slide-index="<%= i %>" style="background-image:url('<%= slide.image %>')" aria-hidden="<%= i === 0 ? 'false' : 'true' %>">
+              <div class="slide__content">
+                <span class="slide__eyebrow"><%= slide.eyebrow %></span>
+                <h2 class="slide__title"><%= slide.title %></h2>
+                <p class="slide__text"><%= slide.text %></p>
+                <a class="btn <%= slide.theme === 'light' ? 'btn--primary' : 'btn--light' %>" href="<%= slide.href %>">
+                  <%= slide.cta %>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+
+        <button class="slider__arrow slider__arrow--prev" type="button" data-slider-prev aria-label="Предыдущий слайд">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="slider__arrow slider__arrow--next" type="button" data-slider-next aria-label="Следующий слайд">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <div class="slider__dots" role="tablist" aria-label="Выбор слайда">
+          <% slides.forEach(function (slide, i) { %>
+            <button class="slider__dot <%= i === 0 ? 'is-active' : '' %>" type="button" role="tab" aria-selected="<%= i === 0 ? 'true' : 'false' %>" aria-label="Слайд <%= i + 1 %>: <%= slide.eyebrow %>" data-slider-dot="<%= i %>"></button>
+          <% }); %>
+        </div>
+
+        <div class="slider__counter" aria-hidden="true"><span data-slider-current>01</span><span class="slider__counter-sep">/</span><span>0<%= slides.length %></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Преимущества ============================== -->
+  <section class="section advantages">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">Почему CoffeeLab</span>
+          <h2>Заботимся о каждой чашке</h2>
+        </div>
+        <p class="section__lead">От зерна до вашей чашки — контролируем качество на каждом этапе.</p>
+      </div>
+
+      <div class="advantages__grid">
+        <article class="advantage">
+          <span class="advantage__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.2 3.2 4 4.4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 .5 1.5 1 2 2 2 0-2-1-4 0-6Z"/><path d="M8 21h8"/></svg>
+          </span>
+          <h3>Свежая обжарка</h3>
+          <p>Обжариваем зерно небольшими партиями каждую неделю — кофе приезжает к вам ароматным и свежим.</p>
+        </article>
+        <article class="advantage">
+          <span class="advantage__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          </span>
+          <h3>Доставка по городу</h3>
+          <p>Бесплатно привезём заказ по Владимиру в удобное время или подготовим к самовывозу из кофейни.</p>
+        </article>
+        <article class="advantage">
+          <span class="advantage__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>
+          </span>
+          <h3>Помощь бариста</h3>
+          <p>Подберём зерно под ваш вкус и способ заваривания, подскажем рецепт и помол для домашней кофейни.</p>
+        </article>
+        <article class="advantage">
+          <span class="advantage__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>Гарантия качества</h3>
+          <p>Работаем напрямую с обжарщиками и проверяем каждую партию. Не понравился вкус — поможем подобрать другой.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Популярные товары ============================== -->
+  <section class="section section--popular">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">Выбор покупателей</span>
+          <h2>Популярные товары</h2>
+        </div>
+        <a class="link-more" href="/catalog">
+          Смотреть весь каталог
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="product-grid">
+        <% popular.forEach(function (product) { %>
+          <%- include('partials/product-card', { product: product }) %>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Категории ============================== -->
+  <section class="section section--categories">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">На любой вкус</span>
+          <h2>Категории каталога</h2>
+        </div>
+      </div>
+      <div class="category-cards">
+        <% categories.forEach(function (c) { %>
+          <a class="category-card category-card--<%= c.slug %>" href="/catalog?category=<%= c.slug %>">
+            <span class="category-card__icon" aria-hidden="true">
+              <% if (c.slug === 'coffee-beans') { %>
+                <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="16" cy="16" rx="8" ry="12" transform="rotate(35 16 16)"/><path d="M11 22c4-4 6-8 10-12"/></svg>
+              <% } else if (c.slug === 'ground-coffee') { %>
+                <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h14l-1.5 16h-11L9 10Z"/><path d="M10 10V7h12v3M12 15h8M12 19h8"/></svg>
+              <% } else if (c.slug === 'capsules') { %>
+                <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h16v10a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4V12Z"/><path d="M11 8h10v4H11zM12 17h8"/></svg>
+              <% } else { %>
+                <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h13v13a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3V10Z"/><path d="M21 14h3a3 3 0 0 1 0 6h-3M12 7c0-1 1-1 1-2s-1-1-1-2M16 7c0-1 1-1 1-2s-1-1-1-2"/></svg>
+              <% } %>
+            </span>
+            <span class="category-card__count"><%= c.count %> <%= plural(c.count, ['товар', 'товара', 'товаров']) %></span>
+            <h3><%= c.name %></h3>
+            <span class="category-card__link">Перейти в раздел
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CTA ============================== -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta__inner">
+        <div class="cta__copy">
+          <span class="eyebrow eyebrow--light">Нужна помощь с выбором?</span>
+          <h2>Подберём кофе под ваш вкус и способ заваривания</h2>
+          <p>Расскажите, любите ли вы яркую кислотность или плотный шоколадный вкус, — бариста CoffeeLab помогут выбрать зерно.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--light btn--lg" href="/contacts">Написать нам</a>
+          <a class="btn btn--outline-light btn--lg" href="/catalog">Открыть каталог</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,53 @@
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/images/logo-light.svg" alt="CoffeeLab" width="228" height="56">
+      <p>Свежеобжаренный кофе, капсулы и аксессуары для тех, кто любит каждую чашку. Обжариваем небольшими партиями во Владимире.</p>
+      <p class="footer__slogan">Кофе, который вдохновляет</p>
+    </div>
+
+    <div class="footer__col">
+      <h3>Навигация</h3>
+      <ul>
+        <li><a href="/">Главная</a></li>
+        <li><a href="/catalog">Каталог</a></li>
+        <li><a href="/contacts">Контакты</a></li>
+        <li><a href="/cart">Корзина</a></li>
+        <li><a href="/account">Личный кабинет</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3>Каталог</h3>
+      <ul>
+        <li><a href="/catalog?category=coffee-beans">Кофе в зёрнах</a></li>
+        <li><a href="/catalog?category=ground-coffee">Молотый кофе</a></li>
+        <li><a href="/catalog?category=capsules">Капсулы</a></li>
+        <li><a href="/catalog?category=accessories">Аксессуары</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3>Контакты</h3>
+      <ul class="footer__contacts">
+        <li><%= contacts.addressShort %></li>
+        <li><a href="<%= contacts.phoneHref %>"><%= contacts.phone %></a></li>
+        <li><a href="mailto:<%= contacts.email %>"><%= contacts.email %></a></li>
+        <li><%= contacts.hoursWeekdays %></li>
+        <li><%= contacts.hoursWeekend %></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <span>© <%= new Date().getFullYear() %> CoffeeLab. Учебный проект по ПМ.05.01 — Рубцов Д.А., ИРсп-123.</span>
+    <span>Сделано с любовью к кофе</span>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<script src="/js/main.js"></script>
+<% if (pageScript) { %><script src="<%= pageScript %>"></script><% } %>
+</body>
+</html>

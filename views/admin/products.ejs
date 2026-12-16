@@ -1,0 +1,109 @@
+<%- include('header') %>
+
+<section class="admin-page">
+  <div class="container">
+    <div class="admin-page__head">
+      <div>
+        <span class="eyebrow">Управление каталогом</span>
+        <h1>Товары</h1>
+        <p>Добавляйте новые позиции, редактируйте характеристики и цены, снимайте товары с публикации. В каталоге показываются только опубликованные товары с остатком больше нуля.</p>
+      </div>
+      <div class="admin-page__head-actions">
+        <a class="btn btn--primary" href="/admin/products/new">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Добавить товар
+        </a>
+      </div>
+    </div>
+
+    <div class="admin-stats">
+      <div class="admin-stat">
+        <span class="admin-stat__label">Всего товаров</span>
+        <strong><%= stats.total %></strong>
+      </div>
+      <div class="admin-stat">
+        <span class="admin-stat__label">Опубликовано</span>
+        <strong><%= stats.published %></strong>
+      </div>
+      <div class="admin-stat admin-stat--green">
+        <span class="admin-stat__label">В продаже (в наличии)</span>
+        <strong><%= stats.inStock %></strong>
+      </div>
+      <div class="admin-stat admin-stat--muted">
+        <span class="admin-stat__label">Скрыто из каталога</span>
+        <strong><%= stats.total - stats.inStock %></strong>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="table-wrap">
+        <table class="admin-table admin-table--products">
+          <thead>
+            <tr>
+              <th>Товар</th>
+              <th>Категория</th>
+              <th>Цена</th>
+              <th>Остаток</th>
+              <th>Год</th>
+              <th>Статус</th>
+              <th class="ta-right">Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% products.forEach(function (p) { %>
+              <tr data-product-row="<%= p.id %>">
+                <td>
+                  <div class="product-cell">
+                    <img class="product-cell__img" src="<%= p.image %>" alt="" width="72" height="54" loading="lazy">
+                    <div class="product-cell__info">
+                      <% if (p.is_published && p.stock > 0) { %>
+                        <a class="product-cell__name" href="/product/<%= p.id %>" target="_blank" rel="noopener"><%= p.name %></a>
+                      <% } else { %>
+                        <span class="product-cell__name"><%= p.name %></span>
+                      <% } %>
+                      <span class="product-cell__meta">Артикул: <%= p.model %> · ID <%= p.id %></span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag"><%= p.categoryName %></span></td>
+                <td class="nowrap"><strong><%= formatPrice(p.price) %></strong></td>
+                <td>
+                  <span class="stock-value <%= p.stock <= 0 ? 'stock-value--zero' : p.stock <= 5 ? 'stock-value--low' : '' %>"><%= p.stock %> шт.</span>
+                </td>
+                <td><%= p.year %></td>
+                <td>
+                  <% if (!p.is_published) { %>
+                    <span class="badge badge--draft">Снят с публикации</span>
+                  <% } else if (p.stock <= 0) { %>
+                    <span class="badge badge--out">Нет в наличии</span>
+                  <% } else { %>
+                    <span class="badge badge--sale">В продаже</span>
+                  <% } %>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <a class="btn btn--outline btn--small" href="/admin/products/<%= p.id %>/edit">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
+                      Редактировать
+                    </a>
+                    <form action="/admin/products/<%= p.id %>/delete" method="POST" data-confirm="Удалить товар «<%= p.name %>»? Он исчезнет из каталога и корзин, но останется в истории уже оформленных заказов.">
+                      <button class="btn btn--danger-ghost btn--small" type="submit">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg>
+                        Удалить
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+      <div class="admin-card__hint">
+        <strong>Как это работает:</strong> товар с остатком «0» остаётся опубликованным, но не показывается в каталоге — на его странице выводится сообщение «Нет в наличии». Снятые с публикации товары скрыты из каталога полностью. <a href="/admin/categories">Управлять категориями →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('footer') %>

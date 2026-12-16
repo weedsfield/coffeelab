@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <meta name="description" content="CoffeeLab — интернет-магазин свежеобжаренного кофе, капсул и аксессуаров во Владимире. Кофе, который вдохновляет.">
+  <meta name="theme-color" content="#3B2418">
+  <link rel="icon" type="image/svg+xml" href="/images/logo-mark.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header" data-site-header>
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="CoffeeLab — на главную">
+      <img class="brand__logo" src="/images/logo.svg" alt="CoffeeLab — кофе, который вдохновляет" width="228" height="56">
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Основная навигация" data-main-nav>
+      <a class="nav-link <%= activeNav === 'home' ? 'is-active' : '' %>" href="/" <%= activeNav === 'home' ? 'aria-current="page"' : '' %>>Главная</a>
+      <a class="nav-link <%= activeNav === 'catalog' ? 'is-active' : '' %>" href="/catalog" <%= activeNav === 'catalog' ? 'aria-current="page"' : '' %>>Каталог</a>
+      <a class="nav-link <%= activeNav === 'contacts' ? 'is-active' : '' %>" href="/contacts" <%= activeNav === 'contacts' ? 'aria-current="page"' : '' %>>Контакты</a>
+
+      <div class="nav-mobile-auth">
+        <% if (currentUser) { %>
+          <a class="btn btn--outline btn--small" href="/account">Личный кабинет</a>
+          <% if (currentUser.role === 'admin') { %><a class="btn btn--outline btn--small" href="/admin/orders">Админ-панель</a><% } %>
+          <form action="/logout" method="POST"><button class="btn btn--primary btn--small" type="submit">Выйти</button></form>
+        <% } else { %>
+          <a class="btn btn--outline btn--small" href="/login">Войти</a>
+          <a class="btn btn--primary btn--small" href="/register">Регистрация</a>
+        <% } %>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <a class="cart-link <%= activeNav === 'cart' ? 'is-active' : '' %>" href="/cart" aria-label="Корзина, товаров: <%= cartCount %>">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8h12l1.1 11.2a1 1 0 0 1-1 1.1H5.9a1 1 0 0 1-1-1.1L6 8Z"/>
+          <path d="M9 8V6.2a3 3 0 0 1 6 0V8"/>
+        </svg>
+        <span class="cart-link__label">Корзина</span>
+        <span class="cart-badge <%= cartCount > 0 ? '' : 'is-empty' %>" data-cart-count><%= cartCount %></span>
+      </a>
+
+      <div class="header-auth">
+        <% if (currentUser) { %>
+          <a class="user-chip" href="/account" title="Личный кабинет">
+            <span class="user-chip__avatar"><%= currentUser.name.charAt(0).toUpperCase() %></span>
+            <span class="user-chip__name"><%= currentUser.name %></span>
+          </a>
+          <% if (currentUser.role === 'admin') { %>
+            <a class="btn btn--admin btn--small" href="/admin/orders">Админ-панель</a>
+          <% } %>
+          <form action="/logout" method="POST" class="logout-form">
+            <button type="submit" class="btn btn--ghost btn--small">Выйти</button>
+          </form>
+        <% } else { %>
+          <a class="btn btn--ghost btn--small" href="/login">Войти</a>
+          <a class="btn btn--primary btn--small" href="/register">Регистрация</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,121 @@
+<%- include('partials/header') %>
+
+<main id="main" class="auth-page">
+  <%- include('partials/flash') %>
+
+  <div class="container auth-layout">
+    <%- include('partials/auth-aside') %>
+
+    <section class="auth-card auth-card--register">
+      <span class="eyebrow">Создание аккаунта</span>
+      <h1>Регистрация</h1>
+      <p class="auth-card__lead">Заполните форму — после регистрации вы сразу сможете оформлять заказы и управлять ими в личном кабинете.</p>
+
+      <form class="auth-form auth-form--register" action="/register" method="POST" data-register-form novalidate>
+        <input type="hidden" name="next" value="<%= next || '' %>">
+
+        <div class="form-alert form-alert--error" data-form-alert role="alert" <%= general ? '' : 'hidden' %>><%= general || '' %></div>
+
+        <div class="form-grid form-grid--auth">
+          <div class="form-field">
+            <label for="reg-name">Имя <span class="req">*</span></label>
+            <input class="<%= errors.name ? 'is-invalid' : '' %>" type="text" id="reg-name" name="name" value="<%= values.name || '' %>" placeholder="Например, Анна" autocomplete="given-name" aria-describedby="name-error" <%= errors.name ? 'aria-invalid="true"' : '' %> required>
+            <p class="field-error" id="name-error" data-error-for="name" <%= errors.name ? '' : 'hidden' %>><%= errors.name || '' %></p>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-surname">Фамилия <span class="req">*</span></label>
+            <input class="<%= errors.surname ? 'is-invalid' : '' %>" type="text" id="reg-surname" name="surname" value="<%= values.surname || '' %>" placeholder="Например, Смирнова" autocomplete="family-name" aria-describedby="surname-error" <%= errors.surname ? 'aria-invalid="true"' : '' %> required>
+            <p class="field-error" id="surname-error" data-error-for="surname" <%= errors.surname ? '' : 'hidden' %>><%= errors.surname || '' %></p>
+          </div>
+
+          <div class="form-field form-field--wide">
+            <label for="reg-patronymic">Отчество <span class="optional">необязательно</span></label>
+            <input class="<%= errors.patronymic ? 'is-invalid' : '' %>" type="text" id="reg-patronymic" name="patronymic" value="<%= values.patronymic || '' %>" placeholder="Например, Игоревна" autocomplete="additional-name" aria-describedby="patronymic-error" <%= errors.patronymic ? 'aria-invalid="true"' : '' %>>
+            <p class="field-hint">Только кириллица, пробел и тире — как в паспорте.</p>
+            <p class="field-error" id="patronymic-error" data-error-for="patronymic" <%= errors.patronymic ? '' : 'hidden' %>><%= errors.patronymic || '' %></p>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-login">Логин <span class="req">*</span></label>
+            <input class="<%= errors.login ? 'is-invalid' : '' %>" type="text" id="reg-login" name="login" value="<%= values.login || '' %>" placeholder="Например, anna-coffee" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="login-error" <%= errors.login ? 'aria-invalid="true"' : '' %> required>
+            <p class="field-hint">Латиница, цифры и тире, от 3 до 30 символов. Должен быть уникальным.</p>
+            <p class="field-error" id="login-error" data-error-for="login" <%= errors.login ? '' : 'hidden' %>><%= errors.login || '' %></p>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-email">Email <span class="req">*</span></label>
+            <input class="<%= errors.email ? 'is-invalid' : '' %>" type="email" id="reg-email" name="email" value="<%= values.email || '' %>" placeholder="name@example.ru" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="email-error" <%= errors.email ? 'aria-invalid="true"' : '' %> required>
+            <p class="field-hint">На этот адрес мы сообщим о статусе заказа.</p>
+            <p class="field-error" id="email-error" data-error-for="email" <%= errors.email ? '' : 'hidden' %>><%= errors.email || '' %></p>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-password">Пароль <span class="req">*</span></label>
+            <div class="password-field">
+              <input class="<%= errors.password ? 'is-invalid' : '' %>" type="password" id="reg-password" name="password" placeholder="Не менее 6 символов" autocomplete="new-password" aria-describedby="password-error" <%= errors.password ? 'aria-invalid="true"' : '' %> required>
+              <button class="password-toggle" type="button" data-toggle-password aria-label="Показать пароль">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="field-hint">Минимум 6 символов. Не используйте простые пароли.</p>
+            <p class="field-error" id="password-error" data-error-for="password" <%= errors.password ? '' : 'hidden' %>><%= errors.password || '' %></p>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-password-repeat">Повтор пароля <span class="req">*</span></label>
+            <div class="password-field">
+              <input class="<%= errors.password_repeat ? 'is-invalid' : '' %>" type="password" id="reg-password-repeat" name="password_repeat" placeholder="Введите пароль ещё раз" autocomplete="new-password" aria-describedby="password_repeat-error" <%= errors.password_repeat ? 'aria-invalid="true"' : '' %> required>
+              <button class="password-toggle" type="button" data-toggle-password aria-label="Показать пароль">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="field-error" id="password_repeat-error" data-error-for="password_repeat" <%= errors.password_repeat ? '' : 'hidden' %>><%= errors.password_repeat || '' %></p>
+          </div>
+
+          <div class="form-field form-field--wide form-field--rules">
+            <label class="checkbox">
+              <input type="checkbox" id="reg-rules" name="rules" value="1" <%= values.rules ? 'checked' : '' %> aria-describedby="rules-error">
+              <span class="checkbox__box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>
+              </span>
+              <span class="checkbox__text">Я согласен(на) с <a href="#rules" data-rules-link>правилами регистрации</a> и обработкой персональных данных <span class="req">*</span></span>
+            </label>
+            <p class="field-error" id="rules-error" data-error-for="rules" <%= errors.rules ? '' : 'hidden' %>><%= errors.rules || '' %></p>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--lg btn--block auth-form__submit" type="submit" data-submit>Зарегистрироваться</button>
+      </form>
+
+      <p class="auth-card__foot">Уже есть аккаунт? <a href="/login<%= next ? '?next=' + encodeURIComponent(next) : '' %>">Войти</a></p>
+    </section>
+  </div>
+</main>
+
+<dialog class="modal modal--rules" id="rules-dialog" aria-labelledby="rules-dialog-title">
+  <div class="modal__card">
+    <div class="modal__head">
+      <div>
+        <span class="eyebrow">CoffeeLab</span>
+        <h2 id="rules-dialog-title">Правила регистрации</h2>
+      </div>
+      <button class="modal__close" type="button" data-rules-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal__body">
+      <p>Регистрируясь на сайте CoffeeLab, вы соглашаетесь:</p>
+      <ul>
+        <li>указывать достоверные данные при создании аккаунта и оформлении заказа;</li>
+        <li>использовать один аккаунт и не передавать пароль третьим лицам;</li>
+        <li>на обработку персональных данных (имя, логин, email) для оформления и доставки заказов;</li>
+        <li>получать сервисные уведомления о статусе заказов по email.</li>
+      </ul>
+      <p>Проект является учебным: данные хранятся локально и не передаются третьим лицам.</p>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--primary" type="button" data-rules-close>Понятно</button>
+    </div>
+  </div>
+</dialog>
+
+<%- include('partials/footer') %>

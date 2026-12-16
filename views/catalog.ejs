@@ -1,0 +1,113 @@
+<%- include('partials/header') %>
+
+<%
+  const sortLabels = {
+    new: 'сначала новинки',
+    year: 'по году производства',
+    name: 'по наименованию (А–Я)',
+    price_asc: 'цена по возрастанию',
+    price_desc: 'цена по убыванию'
+  };
+  const sortLabel = sortLabels[sort] || sortLabels.new;
+  const buildUrl = function (opts) {
+    const c = opts.category !== undefined ? opts.category : categorySlug;
+    const s = opts.sort !== undefined ? opts.sort : sort;
+    const params = [];
+    if (c) params.push('category=' + encodeURIComponent(c));
+    if (s && s !== 'new') params.push('sort=' + encodeURIComponent(s));
+    return '/catalog' + (params.length ? '?' + params.join('&') : '');
+  };
+%>
+
+<main id="main">
+  <%- include('partials/flash') %>
+
+  <section class="page-head page-head--catalog">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a>
+        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Каталог</span>
+      </nav>
+      <div class="page-head__row">
+        <div class="page-head__copy">
+          <span class="eyebrow">Каталог CoffeeLab</span>
+          <h1>Кофе и аксессуары</h1>
+          <p>Свежеобжаренные зёрна, молотый кофе, капсулы и всё для домашней кофейни. В каталоге — только товары в наличии.</p>
+        </div>
+        <div class="page-head__badge">
+          <span class="page-head__badge-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong><%= totalAvailable %> <%= plural(totalAvailable, ['товар', 'товара', 'товаров']) %> в наличии</strong>
+            <span>наличие обновляется каждый день</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog">
+    <div class="container">
+      <div class="catalog__toolbar">
+        <div class="category-pills" role="navigation" aria-label="Фильтр по категориям">
+          <a class="pill <%= !activeCategory ? 'is-active' : '' %>" href="<%= buildUrl({ category: '' }) %>" <%= !activeCategory ? 'aria-current="page"' : '' %>>
+            Все товары <span class="pill__count"><%= totalAvailable %></span>
+          </a>
+          <% categories.forEach(function (c) { %>
+            <a class="pill <%= activeCategory && activeCategory.id === c.id ? 'is-active' : '' %>" href="<%= buildUrl({ category: c.slug }) %>" <%= activeCategory && activeCategory.id === c.id ? 'aria-current="page"' : '' %>>
+              <%= c.name %> <span class="pill__count"><%= c.count %></span>
+            </a>
+          <% }); %>
+        </div>
+
+        <form class="sort-form" method="GET" action="/catalog" data-sort-form>
+          <% if (activeCategory) { %><input type="hidden" name="category" value="<%= activeCategory.slug %>"><% } %>
+          <label class="sort-form__label" for="sort">Сортировка:</label>
+          <div class="select-wrap">
+            <select name="sort" id="sort" class="select" data-sort-select>
+              <option value="new" <%= sort === 'new' ? 'selected' : '' %>>Сначала новинки</option>
+              <option value="year" <%= sort === 'year' ? 'selected' : '' %>>По году производства</option>
+              <option value="name" <%= sort === 'name' ? 'selected' : '' %>>По наименованию (А–Я)</option>
+              <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Цена: по возрастанию</option>
+              <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Цена: по убыванию</option>
+            </select>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <button class="btn btn--outline btn--small sort-form__submit" type="submit">Применить</button>
+        </form>
+      </div>
+
+      <div class="catalog__meta">
+        <p>
+          Показано <strong><%= totalFound %></strong> <%= plural(totalFound, ['товар', 'товара', 'товаров']) %><% if (activeCategory) { %> в категории «<strong><%= activeCategory.name %></strong>»<% } %>
+          <span class="catalog__sort-note">· <%= sortLabel %></span>
+        </p>
+        <% if (activeCategory || sort !== 'new') { %>
+          <a class="link-reset" href="/catalog">Сбросить фильтры <span aria-hidden="true">×</span></a>
+        <% } %>
+      </div>
+
+      <% if (products.length) { %>
+        <div class="product-grid product-grid--catalog">
+          <% products.forEach(function (product) { %>
+            <%- include('partials/product-card', { product: product }) %>
+          <% }); %>
+        </div>
+        <div class="catalog__foot">
+          <p>Не нашли подходящий кофе? <a href="/contacts">Напишите нам</a> — подберём зерно индивидуально.</p>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <span class="empty-state__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="24" rx="11" ry="17" transform="rotate(35 24 24)"/><path d="M17 33c5-5 8-11 14-18"/></svg>
+          </span>
+          <h2>В этой категории пока нет товаров в наличии</h2>
+          <p>Мы уже обжариваем новую партию. Загляните чуть позже или посмотрите другие разделы каталога.</p>
+          <a class="btn btn--primary" href="/catalog">Показать все товары</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

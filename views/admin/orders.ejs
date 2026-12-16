@@ -1,0 +1,166 @@
+<%- include('header') %>
+
+<section class="admin-page">
+  <div class="container">
+    <div class="admin-page__head">
+      <div>
+        <span class="eyebrow">Управление заказами</span>
+        <h1>Заказы</h1>
+        <p>Новые заказы автоматически получают статус «Новый». Подтвердите заказ или отмените его с указанием причины — покупатель увидит причину в личном кабинете, а товары вернутся в наличие.</p>
+      </div>
+      <div class="admin-page__head-actions">
+        <span class="admin-summary-chip"><span class="admin-summary-chip__dot"></span>Новых: <strong><%= counts.new %></strong></span>
+        <a class="btn btn--outline" href="/admin/products">Управлять товарами →</a>
+      </div>
+    </div>
+
+    <div class="admin-tabs" role="navigation" aria-label="Фильтр заказов по статусу">
+      <a class="admin-tab <%= status === 'all' ? 'is-active' : '' %>" href="/admin/orders?status=all" <%= status === 'all' ? 'aria-current="page"' : '' %>>
+        Все заказы <span class="admin-tab__count"><%= counts.all %></span>
+      </a>
+      <a class="admin-tab <%= status === 'new' ? 'is-active' : '' %>" href="/admin/orders?status=new" <%= status === 'new' ? 'aria-current="page"' : '' %>>
+        Новые <span class="admin-tab__count admin-tab__count--new"><%= counts.new %></span>
+      </a>
+      <a class="admin-tab <%= status === 'confirmed' ? 'is-active' : '' %>" href="/admin/orders?status=confirmed" <%= status === 'confirmed' ? 'aria-current="page"' : '' %>>
+        Подтверждённые <span class="admin-tab__count"><%= counts.confirmed %></span>
+      </a>
+      <a class="admin-tab <%= status === 'cancelled' ? 'is-active' : '' %>" href="/admin/orders?status=cancelled" <%= status === 'cancelled' ? 'aria-current="page"' : '' %>>
+        Отменённые <span class="admin-tab__count"><%= counts.cancelled %></span>
+      </a>
+    </div>
+
+    <% if (!orders.length) { %>
+      <div class="empty-state empty-state--admin">
+        <span class="empty-state__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l3 4v14H4V7l3-4Z"/><path d="M4 7h16M9 11h6M9 15h4"/></svg>
+        </span>
+        <h2>Заказов с таким статусом пока нет</h2>
+        <p>Когда покупатели оформят заказы, они появятся в этом списке. Попробуйте выбрать другой фильтр.</p>
+        <a class="btn btn--primary" href="/admin/orders?status=all">Показать все заказы</a>
+      </div>
+    <% } else { %>
+      <div class="admin-orders">
+        <% orders.forEach(function (order) { %>
+          <article class="admin-order" id="admin-order-<%= order.id %>">
+            <div class="admin-order__body">
+              <div class="admin-order__head">
+                <div class="admin-order__title">
+                  <span class="admin-order__num">Заказ №<%= order.id %></span>
+                  <span class="admin-order__date">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                    <%= formatDateTime(order.created_at) %>
+                  </span>
+                </div>
+                <span class="status status--<%= order.status %>"><span class="status__dot" aria-hidden="true"></span><%= statusLabel(order.status) %></span>
+              </div>
+
+              <div class="admin-order__info">
+                <div class="admin-order__customer">
+                  <span class="label">Покупатель</span>
+                  <strong><%= order.customer_name %></strong>
+                  <span class="muted">@<%= order.customer_login %> · <%= order.customer_email %></span>
+                </div>
+
+                <div class="admin-order__items">
+                  <span class="label">Состав заказа · <%= order.items.length %> <%= plural(order.items.length, ['позиция', 'позиции', 'позиций']) %></span>
+                  <ul class="admin-order__items-list">
+                    <% order.items.forEach(function (item) { %>
+                      <li>
+                        <span class="admin-order__item-name"><%= item.name %></span>
+                        <span class="admin-order__item-qty">× <%= item.qty %></span>
+                        <span class="admin-order__item-sum"><%= formatPrice(item.price * item.qty) %></span>
+                      </li>
+                    <% }); %>
+                  </ul>
+                </div>
+
+                <div class="admin-order__totals">
+                  <div>
+                    <span class="label">Количество товаров</span>
+                    <strong><%= orderQty(order) %> шт.</strong>
+                  </div>
+                  <div>
+                    <span class="label">Сумма заказа</span>
+                    <strong class="admin-order__sum"><%= formatPrice(order.total) %></strong>
+                  </div>
+                </div>
+              </div>
+
+              <% if (order.status === 'cancelled') { %>
+                <div class="cancel-reason cancel-reason--admin">
+                  <strong>Причина отмены:</strong>
+                  <span><%= order.cancel_reason || 'Причина не указана' %></span>
+                </div>
+              <% } %>
+            </div>
+
+            <div class="admin-order__side">
+              <% if (order.status === 'new') { %>
+                <span class="admin-order__side-label">Требует решения</span>
+                <form action="/admin/orders/<%= order.id %>/confirm" method="POST" data-confirm="Подтвердить заказ №<%= order.id %>? Покупатель увидит статус «Подтверждён».">
+                  <input type="hidden" name="return_to" value="<%= currentUrl %>">
+                  <button class="btn btn--success btn--small btn--block" type="submit">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>
+                    Подтвердить
+                  </button>
+                </form>
+                <a class="btn btn--danger-ghost btn--small btn--block" href="/admin/orders/<%= order.id %>/cancel?return_to=<%= encodeURIComponent(currentUrl) %>" data-cancel-order="<%= order.id %>" data-order-number="<%= order.id %>">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                  Отменить заказ
+                </a>
+              <% } else if (order.status === 'confirmed') { %>
+                <span class="admin-order__side-label">Заказ подтверждён</span>
+                <a class="btn btn--danger-ghost btn--small btn--block" href="/admin/orders/<%= order.id %>/cancel?return_to=<%= encodeURIComponent(currentUrl) %>" data-cancel-order="<%= order.id %>" data-order-number="<%= order.id %>">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                  Отменить заказ
+                </a>
+                <span class="admin-order__side-note">Отмена вернёт товары в наличие</span>
+              <% } else { %>
+                <span class="admin-order__side-label">Заказ закрыт</span>
+                <span class="admin-order__closed">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                  Отменён <%= formatDateTime(order.updated_at) %>
+                </span>
+              <% } %>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<dialog class="modal" id="cancel-dialog" aria-labelledby="cancel-dialog-title">
+  <form method="POST" class="modal__card" id="cancel-dialog-form" data-cancel-form novalidate>
+    <div class="modal__head">
+      <div>
+        <span class="eyebrow">Отмена заказа</span>
+        <h2 id="cancel-dialog-title">Отменить заказ №<span data-cancel-number></span>?</h2>
+      </div>
+      <button class="modal__close" type="button" data-cancel-close aria-label="Закрыть">×</button>
+    </div>
+    <p class="modal__lead">Укажите причину — покупатель увидит её в личном кабинете. Товары из заказа вернутся в наличие, а заказ получит статус «Отменён».</p>
+
+    <div class="form-field">
+      <label for="cancel-reason">Причина отмены <span class="req">*</span></label>
+      <textarea id="cancel-reason" name="reason" rows="3" maxlength="300" placeholder="Например: нет в наличии выбранного объёма" aria-describedby="cancel-reason-error" required></textarea>
+      <p class="field-error" id="cancel-reason-error" data-cancel-error role="alert" hidden></p>
+    </div>
+
+    <div class="reason-chips">
+      <span class="reason-chips__label">Быстрый выбор:</span>
+      <button class="chip" type="button" data-reason="Нет в наличии выбранного объёма">Нет в наличии выбранного объёма</button>
+      <button class="chip" type="button" data-reason="Покупатель попросил отменить заказ">Покупатель попросил отменить заказ</button>
+      <button class="chip" type="button" data-reason="Не удалось связаться с покупателем">Не удалось связаться с покупателем</button>
+    </div>
+
+    <input type="hidden" name="return_to" value="<%= currentUrl %>">
+
+    <div class="modal__actions">
+      <button class="btn btn--outline" type="button" data-cancel-close>Не отменять</button>
+      <button class="btn btn--danger" type="submit" data-cancel-submit>Отменить заказ</button>
+    </div>
+  </form>
+</dialog>
+
+<%- include('footer') %>

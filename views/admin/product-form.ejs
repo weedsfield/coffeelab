@@ -1,0 +1,182 @@
+<%- include('header') %>
+
+<%
+  const errorCount = Object.keys(errors).length;
+  const formAction = mode === 'create' ? '/admin/products' : '/admin/products/' + productId;
+%>
+
+<section class="admin-page">
+  <div class="container">
+    <nav class="admin-breadcrumbs" aria-label="Навигация">
+      <a href="/admin/products">← Все товары</a>
+      <span aria-hidden="true">/</span>
+      <span><%= mode === 'create' ? 'Новый товар' : 'Редактирование товара' %></span>
+    </nav>
+
+    <div class="admin-page__head">
+      <div>
+        <span class="eyebrow"><%= mode === 'create' ? 'Новая позиция каталога' : 'Карточка товара' %></span>
+        <h1><%= mode === 'create' ? 'Добавить товар' : 'Редактировать товар' %></h1>
+        <p><%= mode === 'create' ? 'Заполните карточку: наименование, категорию, цену, остаток и характеристики. Поля со звёздочкой обязательны.' : 'Измените нужные поля и сохраните. История уже оформленных заказов хранит снимок названия и цены, поэтому не изменится.' %></p>
+      </div>
+      <% if (mode === 'edit') { %>
+        <div class="admin-page__head-actions">
+          <a class="btn btn--outline" href="/product/<%= productId %>" target="_blank" rel="noopener">Открыть карточку на сайте ↗</a>
+        </div>
+      <% } %>
+    </div>
+
+    <% if (errorCount) { %>
+      <div class="alert alert--error admin-form-alert" role="alert">
+        <span class="alert__icon" aria-hidden="true">!</span>
+        <span class="alert__text">Форма не сохранена: найдено <%= errorCount %> <%= plural(errorCount, ['ошибка', 'ошибки', 'ошибок']) %>. Исправьте отмеченные поля и отправьте форму снова.</span>
+      </div>
+    <% } %>
+
+    <form class="admin-form" action="<%= formAction %>" method="POST" novalidate>
+      <div class="admin-form__layout">
+        <div class="admin-form__main">
+          <section class="form-card">
+            <div class="form-card__head">
+              <h2>Основная информация</h2>
+              <span class="form-card__step">01</span>
+            </div>
+            <div class="form-grid">
+              <div class="form-field form-field--wide">
+                <label for="name">Наименование товара <span class="req">*</span></label>
+                <input class="<%= errors.name ? 'is-invalid' : '' %>" type="text" id="name" name="name" value="<%= values.name %>" placeholder="Например, Ethiopia Yirgacheffe" maxlength="120" aria-describedby="name-error" <%= errors.name ? 'aria-invalid="true"' : '' %>>
+                <p class="field-error" id="name-error" data-error-for="name" <%= errors.name ? '' : 'hidden' %>><%= errors.name || '' %></p>
+              </div>
+
+              <div class="form-field">
+                <label for="category_id">Категория <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select class="<%= errors.category_id ? 'is-invalid' : '' %>" id="category_id" name="category_id" aria-describedby="category_id-error" <%= errors.category_id ? 'aria-invalid="true"' : '' %>>
+                    <option value="">— Выберите категорию —</option>
+                    <% categories.forEach(function (c) { %>
+                      <option value="<%= c.id %>" <%= Number(values.category_id) === c.id ? 'selected' : '' %>><%= c.name %></option>
+                    <% }); %>
+                  </select>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <p class="field-error" id="category_id-error" data-error-for="category_id" <%= errors.category_id ? '' : 'hidden' %>><%= errors.category_id || '' %></p>
+              </div>
+
+              <div class="form-field">
+                <label for="model">Модель / артикул <span class="req">*</span></label>
+                <input class="<%= errors.model ? 'is-invalid' : '' %>" type="text" id="model" name="model" value="<%= values.model %>" placeholder="Например, YG-250" maxlength="40" aria-describedby="model-error" <%= errors.model ? 'aria-invalid="true"' : '' %>>
+                <p class="field-error" id="model-error" data-error-for="model" <%= errors.model ? '' : 'hidden' %>><%= errors.model || '' %></p>
+              </div>
+
+              <div class="form-field">
+                <label for="price">Цена, ₽ <span class="req">*</span></label>
+                <div class="input-prefix">
+                  <input class="<%= errors.price ? 'is-invalid' : '' %>" type="number" id="price" name="price" value="<%= values.price %>" min="1" max="1000000" step="1" placeholder="1290" aria-describedby="price-error" <%= errors.price ? 'aria-invalid="true"' : '' %>>
+                  <span class="input-prefix__suffix">₽</span>
+                </div>
+                <p class="field-error" id="price-error" data-error-for="price" <%= errors.price ? '' : 'hidden' %>><%= errors.price || '' %></p>
+              </div>
+
+              <div class="form-field">
+                <label for="stock">Остаток на складе, шт. <span class="req">*</span></label>
+                <input class="<%= errors.stock ? 'is-invalid' : '' %>" type="number" id="stock" name="stock" value="<%= values.stock %>" min="0" max="99999" step="1" placeholder="18" aria-describedby="stock-error" <%= errors.stock ? 'aria-invalid="true"' : '' %>>
+                <p class="field-hint">При остатке 0 товар скрывается из каталога.</p>
+                <p class="field-error" id="stock-error" data-error-for="stock" <%= errors.stock ? '' : 'hidden' %>><%= errors.stock || '' %></p>
+              </div>
+
+              <div class="form-field">
+                <label for="country">Страна-производитель <span class="req">*</span></label>
+                <input class="<%= errors.country ? 'is-invalid' : '' %>" type="text" id="country" name="country" value="<%= values.country %>" placeholder="Например, Эфиопия" maxlength="80" aria-describedby="country-error" <%= errors.country ? 'aria-invalid="true"' : '' %>>
+                <p class="field-error" id="country-error" data-error-for="country" <%= errors.country ? '' : 'hidden' %>><%= errors.country || '' %></p>
+              </div>
+
+              <div class="form-field">
+                <label for="year">Год производства / урожая <span class="req">*</span></label>
+                <input class="<%= errors.year ? 'is-invalid' : '' %>" type="number" id="year" name="year" value="<%= values.year %>" min="2000" max="<%= currentYear + 1 %>" step="1" placeholder="2025" aria-describedby="year-error" <%= errors.year ? 'aria-invalid="true"' : '' %>>
+                <p class="field-hint">От 2000 до <%= currentYear + 1 %> года.</p>
+                <p class="field-error" id="year-error" data-error-for="year" <%= errors.year ? '' : 'hidden' %>><%= errors.year || '' %></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-card">
+            <div class="form-card__head">
+              <h2>Описание товара</h2>
+              <span class="form-card__step">02</span>
+            </div>
+            <div class="form-field">
+              <label for="description">Текст описания <span class="req">*</span></label>
+              <textarea class="<%= errors.description ? 'is-invalid' : '' %>" id="description" name="description" rows="5" maxlength="2000" placeholder="Вкус, аромат, способ приготовления и другие особенности товара" aria-describedby="description-error" <%= errors.description ? 'aria-invalid="true"' : '' %>><%= values.description %></textarea>
+              <p class="field-hint">От 10 до 2000 символов. Описание показывается на странице товара.</p>
+              <p class="field-error" id="description-error" data-error-for="description" <%= errors.description ? '' : 'hidden' %>><%= errors.description || '' %></p>
+            </div>
+          </section>
+
+          <section class="form-card">
+            <div class="form-card__head">
+              <h2>Изображение товара</h2>
+              <span class="form-card__step">03</span>
+            </div>
+            <div class="form-field">
+              <label for="image">Путь к локальному изображению или URL</label>
+              <input class="<%= errors.image ? 'is-invalid' : '' %>" type="text" id="image" name="image" value="<%= values.image %>" placeholder="/images/products/ethiopia-yirgacheffe.svg" maxlength="300" data-image-input aria-describedby="image-error image-hint" <%= errors.image ? 'aria-invalid="true"' : '' %>>
+              <p class="field-hint" id="image-hint">Выберите готовую иллюстрацию из галереи ниже или укажите путь к файлу в папке <code>public/images/products/</code> либо https-ссылку.</p>
+              <p class="field-error" id="image-error" data-error-for="image" <%= errors.image ? '' : 'hidden' %>><%= errors.image || '' %></p>
+            </div>
+
+            <div class="image-gallery" data-image-gallery aria-label="Галерея изображений товара">
+              <% gallery.forEach(function (path) { %>
+                <button class="image-gallery__item <%= values.image === path ? 'is-active' : '' %>" type="button" data-image-path="<%= path %>" aria-label="Выбрать изображение <%= path.split('/').pop() %>" aria-pressed="<%= values.image === path ? 'true' : 'false' %>" title="<%= path.split('/').pop() %>">
+                  <img src="<%= path %>" alt="" width="160" height="120" loading="lazy">
+                </button>
+              <% }); %>
+            </div>
+            <p class="field-hint image-gallery__note">Все иллюстрации — локальные SVG, поэтому сайт работает офлайн. Нажмите на миниатюру, чтобы подставить путь в поле выше.</p>
+          </section>
+        </div>
+
+        <aside class="admin-form__side">
+          <section class="form-card form-card--sticky">
+            <div class="form-card__head">
+              <h2>Публикация</h2>
+            </div>
+
+            <div class="image-preview">
+              <img src="<%= values.image %>" alt="Предпросмотр изображения товара" width="640" height="480" data-image-preview>
+              <span class="image-preview__label">Предпросмотр</span>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="is_published" name="is_published" value="1" <%= values.is_published ? 'checked' : '' %>>
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              <span class="switch__label">
+                <strong>Опубликован</strong>
+                <small>Показывать товар в каталоге, если он есть в наличии</small>
+              </span>
+            </label>
+
+            <div class="form-card__note">
+              <strong>Обратите внимание:</strong> товар с нулевым остатком останется на сайте, но не будет показываться в каталоге — на его странице появится сообщение «Нет в наличии». Снятый с публикации товар скрыт из каталога полностью.
+            </div>
+
+            <% if (mode === 'edit') { %>
+              <div class="form-card__meta">
+                <span>ID товара</span><strong>#<%= productId %></strong>
+              </div>
+            <% } %>
+
+            <div class="form-actions">
+              <button class="btn btn--primary btn--lg btn--block" type="submit">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>
+                <%= mode === 'create' ? 'Добавить товар' : 'Сохранить изменения' %>
+              </button>
+              <a class="btn btn--outline btn--block" href="/admin/products">Отмена</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </form>
+  </div>
+</section>
+
+<%- include('footer') %>

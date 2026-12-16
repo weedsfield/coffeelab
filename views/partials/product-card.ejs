@@ -1,0 +1,26 @@
+<article class="product-card">
+  <a class="product-card__media" href="/product/<%= product.id %>" aria-label="Открыть страницу товара «<%= product.name %>»">
+    <img src="<%= product.image %>" alt="<%= product.name %>" width="640" height="480" loading="lazy">
+    <span class="product-card__badges">
+      <% if (product.isNew) { %><span class="badge badge--new">Новинка</span><% } %>
+      <% if (product.stock > 0 && product.stock <= 5) { %><span class="badge badge--low">Осталось <%= product.stock %> шт.</span><% } %>
+    </span>
+  </a>
+  <div class="product-card__body">
+    <div class="product-card__meta">
+      <span class="product-card__cat"><%= product.categoryName %></span>
+      <span class="product-card__origin"><%= product.country %> · <%= product.year %></span>
+    </div>
+    <h3 class="product-card__title"><a href="/product/<%= product.id %>"><%= product.name %></a></h3>
+    <div class="product-card__foot">
+      <span class="product-card__price"><%= formatPrice(product.price) %></span>
+      <form action="/cart/add" method="POST" class="product-card__add" data-add-to-cart>
+        <input type="hidden" name="product_id" value="<%= product.id %>">
+        <input type="hidden" name="qty" value="1">
+        <button class="btn btn--primary btn--icon" type="submit" aria-label="Добавить «<%= product.name %>» в корзину" title="В корзину" <%= product.stock > 0 ? '' : 'disabled' %>>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</article>

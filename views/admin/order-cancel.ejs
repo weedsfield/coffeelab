@@ -1,0 +1,85 @@
+<%- include('header') %>
+
+<section class="admin-page">
+  <div class="container container--narrow">
+    <nav class="admin-breadcrumbs" aria-label="Навигация">
+      <a href="<%= returnTo %>">← Все заказы</a>
+      <span aria-hidden="true">/</span>
+      <span>Отмена заказа №<%= order.id %></span>
+    </nav>
+
+    <div class="admin-page__head">
+      <div>
+        <span class="eyebrow">Отмена заказа</span>
+        <h1>Отменить заказ №<%= order.id %>?</h1>
+        <p>Укажите причину отмены — покупатель увидит её в личном кабинете. Товары из заказа вернутся в наличие, а заказ получит статус «Отменён».</p>
+      </div>
+    </div>
+
+    <div class="cancel-layout">
+      <div class="admin-card cancel-order-card">
+        <div class="admin-card__head">
+          <h2>Состав заказа</h2>
+          <span class="status status--<%= order.status %>"><span class="status__dot" aria-hidden="true"></span><%= statusLabel(order.status) %></span>
+        </div>
+
+        <div class="cancel-order-card__meta">
+          <div>
+            <span class="label">Покупатель</span>
+            <strong><%= order.customer_name %></strong>
+            <span class="muted">@<%= order.customer_login %> · <%= order.customer_email %></span>
+          </div>
+          <div>
+            <span class="label">Дата оформления</span>
+            <strong><%= formatDateTime(order.created_at) %></strong>
+            <span class="muted"><%= orderQty(order) %> шт. · <%= order.items.length %> <%= plural(order.items.length, ['позиция', 'позиции', 'позиций']) %></span>
+          </div>
+        </div>
+
+        <ul class="order-items order-items--cancel">
+          <% order.items.forEach(function (item) { %>
+            <li class="order-item">
+              <img class="order-item__img" src="<%= item.image %>" alt="<%= item.name %>" width="64" height="48">
+              <div class="order-item__info">
+                <span class="order-item__name"><%= item.name %></span>
+                <span class="order-item__meta">Модель <%= item.model %> · <%= formatPrice(item.price) %> / шт.</span>
+              </div>
+              <span class="order-item__qty"><%= item.qty %> шт.</span>
+              <span class="order-item__sum"><%= formatPrice(item.price * item.qty) %></span>
+            </li>
+          <% }); %>
+        </ul>
+
+        <div class="cancel-order-card__total">Итого к возврату в наличие: <strong><%= formatPrice(order.total) %></strong></div>
+      </div>
+
+      <form class="admin-card cancel-form" action="/admin/orders/<%= order.id %>/cancel" method="POST" novalidate>
+        <input type="hidden" name="return_to" value="<%= returnTo %>">
+
+        <div class="form-field">
+          <label for="reason">Причина отмены <span class="req">*</span></label>
+          <textarea class="<%= errors.reason ? 'is-invalid' : '' %>" id="reason" name="reason" rows="4" maxlength="300" placeholder="Например: нет в наличии выбранного объёма" aria-describedby="reason-error" <%= errors.reason ? 'aria-invalid="true"' : '' %> required><%= values.reason || '' %></textarea>
+          <p class="field-hint">Причина обязательна и будет видна покупателю в личном кабинете.</p>
+          <p class="field-error" id="reason-error" <%= errors.reason ? '' : 'hidden' %>><%= errors.reason || '' %></p>
+        </div>
+
+        <div class="reason-chips reason-chips--stack">
+          <span class="reason-chips__label">Быстрый выбор:</span>
+          <button class="chip" type="button" data-reason="Нет в наличии выбранного объёма">Нет в наличии выбранного объёма</button>
+          <button class="chip" type="button" data-reason="Покупатель попросил отменить заказ">Покупатель попросил отменить заказ</button>
+          <button class="chip" type="button" data-reason="Не удалось связаться с покупателем">Не удалось связаться с покупателем</button>
+        </div>
+
+        <div class="form-actions form-actions--row">
+          <a class="btn btn--outline btn--lg" href="<%= returnTo %>">Назад к заказам</a>
+          <button class="btn btn--danger btn--lg" type="submit">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            Отменить заказ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('footer') %>

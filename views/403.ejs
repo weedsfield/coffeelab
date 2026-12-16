@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<main id="main" class="error-page">
+  <div class="container error-page__inner">
+    <div class="error-page__art error-page__art--plain" aria-hidden="true">
+      <span class="error-page__code">403</span>
+    </div>
+    <span class="eyebrow">Доступ ограничен</span>
+    <h1>Недостаточно прав</h1>
+    <p>Раздел «Админ-панель» доступен только администратору CoffeeLab. Если вы вошли как покупатель, вернитесь в личный кабинет или на главную страницу.</p>
+    <div class="error-page__actions">
+      <a class="btn btn--primary btn--lg" href="/">На главную</a>
+      <a class="btn btn--outline btn--lg" href="/account">В личный кабинет</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
