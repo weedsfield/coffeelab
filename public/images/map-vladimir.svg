@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-label="Схематичная карта Владимира: кофейня CoffeeLab на улице Большая Московская, 19а">
+  <defs>
+    <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5EFE4"/><stop offset="1" stop-color="#EBE1D1"/></linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9D6D2"/><stop offset="1" stop-color="#9FC6C4"/></linearGradient>
+    <filter id="pinShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#2A1810" flood-opacity=".3"/></filter>
+    <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2A1810" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="1000" height="620" fill="url(#mapBg)"/>
+
+  <!-- парк -->
+  <path d="M70 470 H250 Q270 470 270 490 V560 Q270 585 245 585 H70 Z" fill="#CFE0C6"/>
+  <g fill="#A9C69C">
+    <circle cx="105" cy="510" r="18"/><circle cx="140" cy="535" r="22"/><circle cx="188" cy="512" r="17"/><circle cx="222" cy="548" r="20"/><circle cx="170" cy="560" r="14"/>
+  </g>
+  <text x="112" y="492" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#4C6B48">Центральный парк</text>
+
+  <!-- кварталы -->
+  <rect x="70" y="150" width="190" height="96" rx="12" fill="#E7DBC9" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="286" y="170" width="150" height="76" rx="12" fill="#EADFD0" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="470" y="110" width="170" height="78" rx="12" fill="#E3D6C3" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="676" y="90" width="160" height="70" rx="12" fill="#E7DBC9" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="860" y="150" width="110" height="86" rx="12" fill="#EADFD0" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="90" y="300" width="170" height="92" rx="12" fill="#E3D6C3" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="290" y="300" width="120" height="90" rx="12" fill="#E7DBC9" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="600" y="300" width="150" height="90" rx="12" fill="#EADFD0" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="780" y="290" width="150" height="82" rx="12" fill="#E3D6C3" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="420" y="420" width="140" height="66" rx="12" fill="#E7DBC9" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="610" y="430" width="160" height="70" rx="12" fill="#EADFD0" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="820" y="420" width="140" height="72" rx="12" fill="#E3D6C3" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="80" y="470" width="180" height="80" rx="12" fill="#E7DBC9" stroke="#D9CBB8" stroke-width="1.5"/>
+  <rect x="90" y="170" width="18" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="143" y="241" width="26" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="196" y="312" width="34" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="249" y="383" width="42" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="302" y="454" width="18" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="355" y="225" width="26" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="408" y="296" width="34" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="461" y="367" width="42" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="514" y="438" width="18" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="567" y="209" width="26" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="620" y="280" width="34" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="673" y="351" width="42" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="726" y="422" width="18" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="779" y="193" width="26" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="832" y="264" width="34" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="105" y="335" width="42" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="158" y="406" width="18" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="211" y="177" width="26" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="264" y="248" width="34" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="317" y="319" width="42" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="370" y="390" width="18" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="423" y="461" width="26" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="476" y="232" width="34" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="529" y="303" width="42" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="582" y="374" width="18" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="635" y="445" width="26" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="688" y="216" width="34" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="741" y="287" width="42" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="794" y="358" width="18" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="847" y="429" width="26" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="120" y="200" width="34" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="173" y="271" width="42" height="17" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="226" y="342" width="18" height="22" rx="4" fill="#CDBEA9" opacity=".6"/>
+  <rect x="279" y="413" width="26" height="12" rx="4" fill="#CDBEA9" opacity=".6"/>
+
+  <!-- река -->
+  <path d="M0 590 C140 566 260 596 400 584 C560 570 660 604 820 584 C900 574 960 580 1000 572 L1000 620 L0 620 Z" fill="url(#river)"/>
+  <path d="M0 600 C150 580 270 606 410 594 C560 582 670 612 830 594 C900 586 960 590 1000 584" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+  <text x="640" y="612" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" font-style="italic" font-weight="600" fill="#4F7F7E" letter-spacing="1">р. Клязьма</text>
+
+  <!-- улицы: подложка + полотно -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 566 L450 360 L720 250 L960 130" stroke="#D8C9B4" stroke-width="38"/>
+    <path d="M40 566 L450 360 L720 250 L960 130" stroke="#FFFDF8" stroke-width="28"/>
+    <path d="M300 70 L380 220 L420 380 L400 560" stroke="#D8C9B4" stroke-width="24"/>
+    <path d="M300 70 L380 220 L420 380 L400 560" stroke="#FFFDF8" stroke-width="16"/>
+    <path d="M120 230 L540 250 L840 290 L980 320" stroke="#D8C9B4" stroke-width="20"/>
+    <path d="M120 230 L540 250 L840 290 L980 320" stroke="#FFFDF8" stroke-width="13"/>
+    <path d="M560 80 L600 240 L640 420 L700 560" stroke="#D8C9B4" stroke-width="20"/>
+    <path d="M560 80 L600 240 L640 420 L700 560" stroke="#FFFDF8" stroke-width="13"/>
+    <path d="M80 420 L300 430 L520 470 L760 520" stroke="#D8C9B4" stroke-width="18"/>
+    <path d="M80 420 L300 430 L520 470 L760 520" stroke="#FFFDF8" stroke-width="11"/>
+  </g>
+
+  <!-- подписи улиц -->
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#8A7A69">
+    <text x="500" y="300" transform="rotate(-26 500 300)" letter-spacing=".6">ул. Большая Московская</text>
+    <text x="336" y="180" transform="rotate(74 336 180)" letter-spacing=".4">ул. Девическая</text>
+    <text x="770" y="278" transform="rotate(6 770 278)" letter-spacing=".4">ул. Гагарина</text>
+    <text x="640" y="470" transform="rotate(68 640 470)" letter-spacing=".4">ул. Октябрьская</text>
+  </g>
+
+  <!-- Соборная площадь -->
+  <g transform="translate(500 392)">
+    <circle r="26" fill="#F6E9D3" stroke="#C68B59" stroke-width="2"/>
+    <path d="M-12 8 H12 M-8 8 V-4 M0 8 V-12 M8 8 V-4 M-11 -4 H11 M0 -12 V-17" fill="none" stroke="#A9703F" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="0" y="46" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#7C6A5C">Соборная площадь</text>
+  </g>
+
+  <!-- Золотые ворота -->
+  <g transform="translate(790 214)">
+    <rect x="-19" y="-18" width="38" height="36" rx="8" fill="#F6E9D3" stroke="#C68B59" stroke-width="2"/>
+    <path d="M-9 12 V-8 H9 V12 M-5 12 V2 H5 V12" fill="none" stroke="#A9703F" stroke-width="2.2"/>
+    <text x="0" y="38" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#7C6A5C">Золотые ворота</text>
+  </g>
+
+  <!-- остановка -->
+  <g transform="translate(452 336)">
+    <rect x="-10" y="-10" width="20" height="20" rx="5" fill="#3E6B52"/>
+    <text x="0" y="4" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff">A</text>
+  </g>
+
+  <!-- метка CoffeeLab -->
+  <g transform="translate(590 302)" filter="url(#pinShadow)">
+    <circle r="38" fill="#C68B59" opacity=".22"/>
+    <circle r="27" fill="#C68B59" opacity=".32"/>
+    <path d="M0 34 C-8 22 -26 8 -26 -10 A26 26 0 1 1 26 -10 C26 8 8 22 0 34 Z" fill="#3B2418"/>
+    <circle cx="0" cy="-10" r="17" fill="#F6EFE6"/>
+    <path d="M-9 -11 H7 V-4 C7 1 4 4 0 4 C-5 4 -8 1 -8 -4 Z" fill="#3B2418"/>
+    <path d="M7 -8 h3 a3.5 3.5 0 0 1 0 7 h-3" fill="none" stroke="#3B2418" stroke-width="2"/>
+    <path d="M-3 -15 c-2 -2 2 -3 0 -5 M2 -15 c-2 -2 2 -3 0 -5" fill="none" stroke="#C68B59" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+
+  <!-- карточка подписи -->
+  <g transform="translate(440 142)" filter="url(#cardShadow)">
+    <rect width="304" height="84" rx="16" fill="#3B2418"/>
+    <circle cx="32" cy="42" r="18" fill="#C68B59"/>
+    <path d="M25 37 h11 v6 a6 6 0 0 1 -11 0 Z" fill="#FFF9F1"/>
+    <path d="M36 39 h3 a3 3 0 0 1 0 6 h-3" fill="none" stroke="#FFF9F1" stroke-width="1.8"/>
+    <text x="60" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="700" fill="#FBF7F1">CoffeeLab</text>
+    <text x="60" y="57" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#EADBC8" opacity=".9">ул. Большая Московская, 19а</text>
+    <text x="60" y="73" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#E4B77D">Ежедневно · 09:00–22:00</text>
+    <path d="M142 84 L154 84 L148 96 Z" fill="#3B2418"/>
+  </g>
+
+  <!-- компас -->
+  <g transform="translate(922 70)">
+    <circle r="32" fill="#FFFDF8" stroke="#D8C9B4" stroke-width="1.5"/>
+    <path d="M0 -21 L8 6 L0 1 L-8 6 Z" fill="#C68B59"/>
+    <text x="0" y="-36" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" fill="#3B2418">N</text>
+  </g>
+
+  <!-- масштаб и примечание -->
+  <g transform="translate(44 40)">
+    <rect width="232" height="34" rx="17" fill="#FFFDF8" opacity=".92" stroke="#E2D6C5"/>
+    <path d="M18 17 H78 M18 12 V22 M48 13 V21 M78 12 V22" stroke="#3B2418" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <text x="92" y="21" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5B4032">0 — 200 м · схема</text>
+  </g>
+  <text x="960" y="604" text-anchor="end" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="9.5" fill="#9A8877">Схематичная карта · не для навигации</text>
+</svg>

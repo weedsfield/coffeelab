@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="CoffeeLab — v60 dripper">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEEAE0"/><stop offset="1" stop-color="#D2C8B6"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#fff" stop-opacity=".52"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <circle cx="320" cy="252" r="218" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+  <circle cx="320" cy="252" r="176" fill="#fff" opacity=".15"/>
+  <circle cx="84" cy="90" r="34" fill="#fff" opacity=".18"/>
+  <circle cx="576" cy="404" r="46" fill="#C68B59" opacity=".12"/>
+  <g transform="translate(72 394) rotate(-28) scale(1.3)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#7A5236"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(570 118) rotate(24) scale(1.15)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#7A5236"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(582 386) rotate(-40) scale(0.95)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#7A5236"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(36 38)" opacity=".72">
+    <circle cx="0" cy="0" r="13" fill="#3B2418"/>
+    <path d="M-6 -2 H5 V2 C5 6 2 8 -1 8 C-4 8 -6 6 -6 2 Z" fill="#FBF4EA"/>
+    <path d="M5 0 h2 a3 3 0 0 1 0 5 h-2" fill="none" stroke="#FBF4EA" stroke-width="1.6"/>
+    <path d="M-2.5 -5 c-1.5 -1.5 1.5 -2.5 0 -4 M1.5 -5 c-1.5 -1.5 1.5 -2.5 0 -4" fill="none" stroke="#E4B77D" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="22" y="6" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#3B2418">CoffeeLab</text>
+  </g>
+  
+  <defs>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF9"/><stop offset="1" stop-color="#E8DCCB"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="brew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4A2A"/><stop offset="1" stop-color="#3B2418"/></linearGradient>
+  </defs>
+  <ellipse cx="320" cy="428" rx="164" ry="22" fill="#2A1810" opacity=".17"/>
+  <path d="M250 286 Q236 400 260 416 H380 Q404 400 390 286 Z" fill="url(#glass)" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/>
+  <path d="M256 352 Q320 344 384 352 V404 Q384 412 376 412 H264 Q256 412 256 404 Z" fill="url(#brew)" opacity=".9"/>
+  <ellipse cx="320" cy="352" rx="64" ry="10" fill="#9C6038"/>
+  <path d="M268 300 Q262 360 268 400" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+  <path d="M282 220 H358 L372 270 H268 Z" fill="#EADBC8" opacity=".55"/>
+  <path d="M196 148 H444 L372 296 H268 Z" fill="url(#ceramic)" stroke="#D9C9B5" stroke-width="2"/>
+  <ellipse cx="320" cy="148" rx="124" ry="25" fill="#FFFDF9" stroke="#D9C9B5" stroke-width="2"/>
+  <ellipse cx="320" cy="150" rx="106" ry="19" fill="#EADBC8"/>
+  <ellipse cx="320" cy="152" rx="92" ry="14" fill="#FFF9F0"/>
+  <path d="M216 160 C236 196 262 244 280 286 M248 160 C262 200 280 244 294 290 M292 160 C296 204 304 248 310 292 M340 160 C336 204 330 248 326 292 M386 160 C370 204 350 248 336 290 M420 160 C394 200 364 246 344 288" fill="none" stroke="#D9C9B5" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+  <path d="M446 172 h22 a11 11 0 0 1 0 22 h-24" fill="none" stroke="#E8DCCB" stroke-width="12" stroke-linecap="round"/>
+  <rect x="266" y="290" width="108" height="12" rx="6" fill="#E8DCCB"/>
+  <text x="320" y="232" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#A9703F">V60</text>
+  <text x="320" y="250" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8" font-weight="700" letter-spacing="2.4" fill="#8A6F5C">CERAMIC DRIPPER · 02</text>
+  <path d="M270 120 C256 100 286 88 272 64" fill="none" stroke="#C68B59" stroke-width="7" stroke-linecap="round" opacity=".4"/>
+  <path d="M320 114 C306 92 338 80 322 54" fill="none" stroke="#C68B59" stroke-width="7" stroke-linecap="round" opacity=".4"/>
+  <path d="M370 120 C358 100 386 88 372 66" fill="none" stroke="#C68B59" stroke-width="7" stroke-linecap="round" opacity=".4"/>
+  <g transform="translate(112 408) rotate(-28) scale(1.5)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#8B5A36"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(522 414) rotate(22) scale(1.35)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#6B4226"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#2A1810" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(500 330) rotate(-30) scale(1.1)" opacity="0.9">
+    <path d="M0 0 C14 -18 40 -18 54 0 C40 18 14 18 0 0 Z" fill="#3E6B52"/>
+    <path d="M4 0 H48" stroke="#fff" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(470 356) rotate(150) scale(0.85)" opacity="0.85">
+    <path d="M0 0 C14 -18 40 -18 54 0 C40 18 14 18 0 0 Z" fill="#4F7A5F"/>
+    <path d="M4 0 H48" stroke="#fff" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  
+</svg>

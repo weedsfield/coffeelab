@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF1E5"/><stop offset=".55" stop-color="#F1DFC9"/><stop offset="1" stop-color="#E3C6A4"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".65" stop-color="#FFFFFF" stop-opacity=".25"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#bg)"/>
+  <ellipse cx="1240" cy="330" rx="520" ry="430" fill="url(#glow)"/>
+  <circle cx="1240" cy="350" r="318" fill="#FBF4EA" opacity=".7"/>
+  <circle cx="1240" cy="350" r="360" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+  <circle cx="1240" cy="350" r="252" fill="none" stroke="#C68B59" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 10"/>
+  <g opacity=".6"><g transform="translate(110 600) rotate(-28) scale(2.3)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#C68B59"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#7A4A2A" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g><g transform="translate(190 660) rotate(20) scale(1.7)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#B9855A"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#7A4A2A" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g></g>
+  <g transform="translate(932 76) scale(1.08)">
+  <defs>
+    <linearGradient id="bagBody" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#4B7A5D"/><stop offset="1" stop-color="#2F5741"/>
+    </linearGradient>
+    <linearGradient id="bagLabel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF6EC"/><stop offset="1" stop-color="#F4EADC"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="320" cy="420" rx="160" ry="22" fill="#2A1810" opacity=".17"/>
+  <path d="M214 86 Q214 70 230 70 H410 Q426 70 426 86 L440 402 Q440 418 424 418 H216 Q200 418 200 402 Z" fill="url(#bagBody)"/>
+  <path d="M230 104 L224 398" stroke="#fff" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
+  <path d="M414 104 L424 398" stroke="#000" stroke-opacity=".13" stroke-width="12" stroke-linecap="round"/>
+  <rect x="214" y="72" width="212" height="30" rx="7" fill="#274A37"/>
+  <path d="M232 88 H408" stroke="#fff" stroke-opacity=".2" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+  <text x="320" y="93" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" letter-spacing="2.6" fill="#FBF6EC">CoffeeLab</text>
+  <rect x="236" y="150" width="168" height="212" rx="10" fill="url(#bagLabel)"/>
+  <rect x="244" y="158" width="152" height="196" rx="6" fill="none" stroke="#C68B59" stroke-width="1.2" opacity=".62"/>
+  <text x="320" y="180" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8" font-weight="700" letter-spacing="2.2" fill="#C68B59">SINGLE ORIGIN</text>
+  <text x="320" y="212" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="#3B2418">ETHIOPIA</text>
+  <text x="320" y="231" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="2.2" fill="#3B2418" opacity=".72">YIRGACHEFFE</text>
+  <line x1="268" y1="244" x2="372" y2="244" stroke="#C68B59" stroke-width="1.2" opacity=".55"/>
+  <text x="320" y="264" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8" font-weight="600" letter-spacing=".7" fill="#3B2418" opacity=".7">JASMINE · BERGAMOT</text><text x="320" y="277" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8" font-weight="600" letter-spacing=".7" fill="#3B2418" opacity=".7">PEACH · HONEY</text>
+  <g><circle cx="298" cy="300" r="3.6" fill="#C68B59" opacity="1"/><circle cx="309" cy="300" r="3.6" fill="#C68B59" opacity="1"/><circle cx="320" cy="300" r="3.6" fill="#3B2418" opacity="0.14"/><circle cx="331" cy="300" r="3.6" fill="#3B2418" opacity="0.14"/><circle cx="342" cy="300" r="3.6" fill="#3B2418" opacity="0.14"/></g>
+  <text x="320" y="330" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" letter-spacing="1.8" fill="#C68B59">FILTER ROAST</text>
+  <circle cx="398" cy="350" r="31" fill="#C68B59"/>
+  <circle cx="398" cy="350" r="26" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+  <text x="398" y="350" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" fill="#FFF9F1">250 g</text>
+  <text x="398" y="363" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.4" fill="#FFF9F1" opacity=".86">NET WT</text>
+  </g>
+  <g transform="translate(950 640) rotate(-28) scale(1.7)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#8B5A36"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(1490 620) rotate(24) scale(1.9)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#6B4226"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#2A1810" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(1520 180) rotate(-18) scale(1.6)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#8B5A36"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(890 180) rotate(24) scale(1.2)" opacity="0.85">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#C68B59"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#7A4A2A" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(1520 540) rotate(-34) scale(1.9)" opacity="0.85">
+    <path d="M0 0 C14 -18 40 -18 54 0 C40 18 14 18 0 0 Z" fill="#3E6B52"/>
+    <path d="M4 0 H48" stroke="#fff" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(880 520) rotate(150) scale(1.6)" opacity="0.75">
+    <path d="M0 0 C14 -18 40 -18 54 0 C40 18 14 18 0 0 Z" fill="#4F7A5F"/>
+    <path d="M4 0 H48" stroke="#fff" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <path transform="translate(1580 330) scale(1.2)" d="M0 -10 C1.2 -3 3 -1.2 10 0 C3 1.2 1.2 3 0 10 C-1.2 3 -3 1.2 -10 0 C-3 -1.2 -1.2 -3 0 -10 Z" fill="#C68B59" opacity="0.6"/>
+  <path transform="translate(900 110) scale(1)" d="M0 -10 C1.2 -3 3 -1.2 10 0 C3 1.2 1.2 3 0 10 C-1.2 3 -3 1.2 -10 0 C-3 -1.2 -1.2 -3 0 -10 Z" fill="#C68B59" opacity="0.55"/>
+  <circle cx="40" cy="60" r="170" fill="#fff" opacity=".22"/>
+</svg>

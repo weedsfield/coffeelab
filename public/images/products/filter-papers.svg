@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="CoffeeLab — filter papers">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2EADA"/><stop offset="1" stop-color="#DCCBAF"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#fff" stop-opacity=".52"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <circle cx="320" cy="252" r="218" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+  <circle cx="320" cy="252" r="176" fill="#fff" opacity=".15"/>
+  <circle cx="84" cy="90" r="34" fill="#fff" opacity=".18"/>
+  <circle cx="576" cy="404" r="46" fill="#C68B59" opacity=".12"/>
+  <g transform="translate(72 394) rotate(-28) scale(1.3)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#7A5236"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(570 118) rotate(24) scale(1.15)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#7A5236"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(582 386) rotate(-40) scale(0.95)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#7A5236"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(36 38)" opacity=".72">
+    <circle cx="0" cy="0" r="13" fill="#3B2418"/>
+    <path d="M-6 -2 H5 V2 C5 6 2 8 -1 8 C-4 8 -6 6 -6 2 Z" fill="#FBF4EA"/>
+    <path d="M5 0 h2 a3 3 0 0 1 0 5 h-2" fill="none" stroke="#FBF4EA" stroke-width="1.6"/>
+    <path d="M-2.5 -5 c-1.5 -1.5 1.5 -2.5 0 -4 M1.5 -5 c-1.5 -1.5 1.5 -2.5 0 -4" fill="none" stroke="#E4B77D" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="22" y="6" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#3B2418">CoffeeLab</text>
+  </g>
+  
+  <ellipse cx="320" cy="426" rx="176" ry="23" fill="#2A1810" opacity=".17"/>
+  <rect x="376" y="128" width="142" height="262" rx="16" fill="#B9855A"/>
+  <rect x="376" y="128" width="142" height="40" rx="16" fill="#8F5F3A"/>
+  <rect x="376" y="150" width="142" height="18" fill="#8F5F3A"/>
+  <path d="M392 160 H502" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="394" y="196" width="106" height="140" rx="10" fill="#FBF4EA"/>
+  <text x="447" y="220" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" fill="#A9703F" letter-spacing="1">CoffeeLab</text>
+  <text x="447" y="268" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#3B2418">100</text>
+  <text x="447" y="286" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8" font-weight="700" letter-spacing="2.4" fill="#3B2418" opacity=".7">FILTER PAPERS</text>
+  <line x1="410" y1="296" x2="484" y2="296" stroke="#C68B59" stroke-width="1.2"/>
+  <text x="447" y="314" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#A9703F">SIZE 02</text>
+  <text x="447" y="344" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="7" font-weight="600" letter-spacing="1.4" fill="#8A6F5C">UNBLEACHED</text>
+  <ellipse cx="278" cy="330" rx="122" ry="92" transform="rotate(-18 278 330)" fill="#F3E7D5" stroke="#D9C6AC" stroke-width="2"/><ellipse cx="278" cy="321" rx="122" ry="92" transform="rotate(-13.8 278 321)" fill="#F8EFE0" stroke="#D9C6AC" stroke-width="2"/><ellipse cx="278" cy="312" rx="122" ry="92" transform="rotate(-9.6 278 312)" fill="#F3E7D5" stroke="#D9C6AC" stroke-width="2"/><ellipse cx="278" cy="303" rx="122" ry="92" transform="rotate(-5.399999999999999 278 303)" fill="#F8EFE0" stroke="#D9C6AC" stroke-width="2"/><ellipse cx="278" cy="294" rx="122" ry="92" transform="rotate(-1.1999999999999993 278 294)" fill="#F3E7D5" stroke="#D9C6AC" stroke-width="2"/><ellipse cx="278" cy="285" rx="122" ry="92" transform="rotate(3 278 285)" fill="#FFFBF5" stroke="#D9C6AC" stroke-width="2"/>
+  <ellipse cx="278" cy="286" rx="70" ry="48" transform="rotate(3 278 286)" fill="none" stroke="#D9C6AC" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <ellipse cx="278" cy="288" rx="46" ry="30" transform="rotate(3 278 288)" fill="#F3E7D5" opacity=".65"/>
+  <g transform="translate(112 408) rotate(-28) scale(1.4)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#8B5A36"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(500 428) rotate(20) scale(1.1)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#6B4226"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#2A1810" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(560 120) rotate(-28) scale(1)" opacity="0.88">
+    <path d="M0 0 C14 -18 40 -18 54 0 C40 18 14 18 0 0 Z" fill="#3E6B52"/>
+    <path d="M4 0 H48" stroke="#fff" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <path transform="translate(150 140) scale(0.8)" d="M0 -10 C1.2 -3 3 -1.2 10 0 C3 1.2 1.2 3 0 10 C-1.2 3 -3 1.2 -10 0 C-3 -1.2 -1.2 -3 0 -10 Z" fill="#E4B77D" opacity="0.85"/>
+  
+</svg>

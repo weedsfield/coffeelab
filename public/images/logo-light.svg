@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 72" width="292" height="72" role="img" aria-label="CoffeeLab">
+  <rect x="0" y="6" width="60" height="60" rx="18" fill="#F6EFE6"/>
+  <path d="M17 29 H43 V38 C43 46 38 51 30 51 C22 51 17 46 17 38 Z" fill="#3B2418"/>
+  <path d="M43 32 h4 a6.5 6.5 0 0 1 0 13 h-4" fill="none" stroke="#3B2418" stroke-width="3.2" stroke-linecap="round"/>
+  <ellipse cx="30" cy="29" rx="13" ry="3.6" fill="#3B2418"/>
+  <ellipse cx="30" cy="29" rx="10" ry="2.4" fill="#C68B59"/>
+  <path d="M12 56 H48" stroke="#C68B59" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M25 23 c-3 -3 3 -5 0 -8 M35 23 c-3 -3 3 -5 0 -8" fill="none" stroke="#C68B59" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="74" y="43" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" fill="#FBF7F1" letter-spacing="-.5">Coffee<tspan fill="#E4B77D">Lab</tspan></text>
+  <text x="76" y="59" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8.4" font-weight="600" letter-spacing="3.1" fill="#EADBC8">COFFEE &amp; ACCESSORIES</text>
+</svg>

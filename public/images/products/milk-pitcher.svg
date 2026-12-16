@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="CoffeeLab — milk pitcher">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EBE8"/><stop offset="1" stop-color="#C2D1CB"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#fff" stop-opacity=".52"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <circle cx="320" cy="252" r="218" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+  <circle cx="320" cy="252" r="176" fill="#fff" opacity=".15"/>
+  <circle cx="84" cy="90" r="34" fill="#fff" opacity=".18"/>
+  <circle cx="576" cy="404" r="46" fill="#C68B59" opacity=".12"/>
+  <g transform="translate(72 394) rotate(-28) scale(1.3)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#7A5236"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(570 118) rotate(24) scale(1.15)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#7A5236"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(582 386) rotate(-40) scale(0.95)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#7A5236"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(36 38)" opacity=".72">
+    <circle cx="0" cy="0" r="13" fill="#3B2418"/>
+    <path d="M-6 -2 H5 V2 C5 6 2 8 -1 8 C-4 8 -6 6 -6 2 Z" fill="#FBF4EA"/>
+    <path d="M5 0 h2 a3 3 0 0 1 0 5 h-2" fill="none" stroke="#FBF4EA" stroke-width="1.6"/>
+    <path d="M-2.5 -5 c-1.5 -1.5 1.5 -2.5 0 -4 M1.5 -5 c-1.5 -1.5 1.5 -2.5 0 -4" fill="none" stroke="#E4B77D" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="22" y="6" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#3B2418">CoffeeLab</text>
+  </g>
+  
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6D2CC"/><stop offset=".28" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E2DED8"/><stop offset=".82" stop-color="#B5AFA7"/><stop offset="1" stop-color="#918B83"/></linearGradient>
+    <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFE2CF"/></linearGradient>
+  </defs>
+  <ellipse cx="320" cy="424" rx="162" ry="23" fill="#2A1810" opacity=".17"/>
+  <path d="M392 196 C470 190 478 320 398 338" fill="none" stroke="#B5AFA7" stroke-width="28" stroke-linecap="round"/>
+  <path d="M396 202 C456 200 462 306 400 328" fill="none" stroke="#EDEAE4" stroke-width="13" stroke-linecap="round"/>
+  <path d="M244 168 L214 150 L236 190 Z" fill="#D6D2CC"/>
+  <path d="M250 160 H384 L402 310 Q406 392 320 398 Q234 392 238 310 Z" fill="url(#steel)" stroke="#9C958C" stroke-width="1.5"/>
+  <ellipse cx="317" cy="162" rx="67" ry="14" fill="#FBF4EA" stroke="#B5AFA7" stroke-width="1.5"/>
+  <ellipse cx="317" cy="163" rx="58" ry="10" fill="url(#milk)"/>
+  <path d="M270 168 C286 156 312 172 330 164 C344 158 358 164 366 160" fill="none" stroke="#D9BFA2" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M264 196 C256 260 256 330 272 372" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M374 196 C388 270 386 340 366 380" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
+  <text x="320" y="266" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#3B2418" opacity=".82">CoffeeLab</text>
+  <text x="320" y="282" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" letter-spacing="2.2" fill="#5B4032" opacity=".65">STAINLESS STEEL</text>
+  <rect x="398" y="374" width="104" height="36" rx="18" fill="#3B2418"/>
+  <text x="450" y="397" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#FBF4EA">350 ml</text>
+  <g transform="translate(140 410) rotate(-26) scale(1.5)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#8B5A36"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(506 416) rotate(22) scale(1.3)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#6B4226"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#2A1810" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(152 352) rotate(-40) scale(1)" opacity="0.9">
+    <path d="M0 0 C14 -18 40 -18 54 0 C40 18 14 18 0 0 Z" fill="#3E6B52"/>
+    <path d="M4 0 H48" stroke="#fff" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(120 380) rotate(160) scale(0.8)" opacity="0.8">
+    <path d="M0 0 C14 -18 40 -18 54 0 C40 18 14 18 0 0 Z" fill="#4F7A5F"/>
+    <path d="M4 0 H48" stroke="#fff" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <path transform="translate(188 140) scale(0.7)" d="M0 -10 C1.2 -3 3 -1.2 10 0 C3 1.2 1.2 3 0 10 C-1.2 3 -3 1.2 -10 0 C-3 -1.2 -1.2 -3 0 -10 Z" fill="#E4B77D" opacity="0.8"/>
+  
+</svg>

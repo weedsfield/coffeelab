@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="CoffeeLab — dark roast espresso">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE3D9"/><stop offset="1" stop-color="#CDB9A6"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#fff" stop-opacity=".52"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <circle cx="320" cy="252" r="218" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+  <circle cx="320" cy="252" r="176" fill="#fff" opacity=".15"/>
+  <circle cx="84" cy="90" r="34" fill="#fff" opacity=".18"/>
+  <circle cx="576" cy="404" r="46" fill="#C68B59" opacity=".12"/>
+  <g transform="translate(72 394) rotate(-28) scale(1.3)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#8B5A36"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(570 118) rotate(24) scale(1.15)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#8B5A36"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(582 386) rotate(-40) scale(0.95)" opacity="1">
+    <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#8B5A36"/>
+    <path d="M-12 0 C-5 -5.5 5 5.5 12 0" fill="none" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="-4" cy="-4" rx="5" ry="2" fill="#fff" opacity=".16"/>
+  </g>
+  <g transform="translate(36 38)" opacity=".72">
+    <circle cx="0" cy="0" r="13" fill="#3B2418"/>
+    <path d="M-6 -2 H5 V2 C5 6 2 8 -1 8 C-4 8 -6 6 -6 2 Z" fill="#FBF4EA"/>
+    <path d="M5 0 h2 a3 3 0 0 1 0 5 h-2" fill="none" stroke="#FBF4EA" stroke-width="1.6"/>
+    <path d="M-2.5 -5 c-1.5 -1.5 1.5 -2.5 0 -4 M1.5 -5 c-1.5 -1.5 1.5 -2.5 0 -4" fill="none" stroke="#E4B77D" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="22" y="6" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#3B2418">CoffeeLab</text>
+  </g>
+  
+  <defs>
+    <linearGradient id="bagBody" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#3B3430"/><stop offset="1" stop-color="#1F1A17"/>
+    </linearGradient>
+    <linearGradient id="bagLabel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3E7D8"/><stop offset="1" stop-color="#F4EADC"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="320" cy="420" rx="160" ry="22" fill="#2A1810" opacity=".17"/>
+  <path d="M214 86 Q214 70 230 70 H410 Q426 70 426 86 L440 402 Q440 418 424 418 H216 Q200 418 200 402 Z" fill="url(#bagBody)"/>
+  <path d="M230 104 L224 398" stroke="#fff" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
+  <path d="M414 104 L424 398" stroke="#000" stroke-opacity=".13" stroke-width="12" stroke-linecap="round"/>
+  <rect x="214" y="72" width="212" height="30" rx="7" fill="#161210"/>
+  <path d="M232 88 H408" stroke="#fff" stroke-opacity=".2" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+  <text x="320" y="93" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" letter-spacing="2.6" fill="#F3E7D8">CoffeeLab</text>
+  <rect x="236" y="150" width="168" height="212" rx="10" fill="url(#bagLabel)"/>
+  <rect x="244" y="158" width="152" height="196" rx="6" fill="none" stroke="#C68B59" stroke-width="1.2" opacity=".62"/>
+  <text x="320" y="180" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8" font-weight="700" letter-spacing="2.2" fill="#C68B59">SINGLE ORIGIN</text>
+  <text x="320" y="212" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="#3B2418">ESPRESSO</text>
+  <text x="320" y="231" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="2.2" fill="#3B2418" opacity=".72">DARK ROAST</text>
+  <line x1="268" y1="244" x2="372" y2="244" stroke="#C68B59" stroke-width="1.2" opacity=".55"/>
+  <text x="320" y="264" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8" font-weight="600" letter-spacing=".7" fill="#3B2418" opacity=".7">DARK CHOCOLATE · ALMOND</text><text x="320" y="277" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="8" font-weight="600" letter-spacing=".7" fill="#3B2418" opacity=".7">BURNT CARAMEL</text>
+  <g><circle cx="298" cy="300" r="3.6" fill="#C68B59" opacity="1"/><circle cx="309" cy="300" r="3.6" fill="#C68B59" opacity="1"/><circle cx="320" cy="300" r="3.6" fill="#C68B59" opacity="1"/><circle cx="331" cy="300" r="3.6" fill="#C68B59" opacity="1"/><circle cx="342" cy="300" r="3.6" fill="#C68B59" opacity="1"/></g>
+  <text x="320" y="330" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" letter-spacing="1.8" fill="#C68B59">DARK ROAST</text>
+  <circle cx="398" cy="350" r="31" fill="#C68B59"/>
+  <circle cx="398" cy="350" r="26" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+  <text x="398" y="350" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" fill="#FFF9F1">1000 g</text>
+  <text x="398" y="363" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.4" fill="#FFF9F1" opacity=".86">NET WT</text>
+  
+</svg>
